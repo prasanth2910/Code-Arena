@@ -66,12 +66,14 @@ app.set('trust proxy', 1);
 app.use(
   session({
     secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
     store: MongoStore.create({ mongoUrl: process.env.MONGOOSE_URL }),
     cookie: {
       httpOnly: true,
       sameSite: "none",
       secure: true,
-      maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days, optional
+      maxAge: 7 * 24 * 60 * 60 * 1000
     },
   })
 );
