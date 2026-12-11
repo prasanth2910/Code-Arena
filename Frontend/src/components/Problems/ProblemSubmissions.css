@@ -1,0 +1,105 @@
+.problem-submissions {
+  max-width: 900px;
+  margin: 32px auto 32px 0;
+  padding: 24px;
+  background: var(--bg-ffffff);
+  border-radius: 12px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+  overflow-x: auto;
+}
+
+.problem-submissions table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: transparent;
+}
+
+.problem-submissions th, .problem-submissions td {
+  padding: 12px 14px;
+  text-align: left;
+}
+
+.problem-submissions th {
+  background: var(--bg-f5f7fa);
+  color: var(--tx-222222);
+  font-weight: 600;
+  font-size: 1.02rem;
+  border-bottom: 2px solid var(--bd-f0f1f3);
+}
+
+.problem-submissions tr {
+  transition: background 0.18s;
+}
+
+.problem-submissions tr:hover {
+  background: var(--bg-f9fafc);
+}
+
+.problem-submissions td {
+  font-size: 0.98rem;
+  color: var(--tx-333333);
+  border-bottom: 1px solid var(--bd-f0f1f3);
+}
+
+.view-code-link {
+  background: var(--bg-ffa116);
+  color: var(--tx-222222);
+  padding: 6px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.18s, color 0.18s;
+  border: none;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.view-code-link:hover {
+  background: var(--bg-ff9800);
+  color: #fff;
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .problem-submissions {
+    width: 100%;
+    margin: 16px 0 16px 0;
+    padding: 8px;
+    border-radius: 8px;
+  }
+  .problem-submissions th, .problem-submissions td {
+    padding: 7px 4px;
+    font-size: 0.93rem;
+  }
+} 
+/* v2: lives inside the problem page's left panel */
+.pv2 .problem-submissions {
+  margin-top: 0 !important;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+.ps-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.ps-head h3 { margin: 0; font-size: 1.1rem; }
+.pv2 .ps-refresh {
+  margin: 0; padding: 4px 12px; background: transparent; color: var(--tx-6b7280);
+  border: 1px solid var(--bd-e5e7eb); font-size: 0.8rem;
+}
+.ps-scroll { overflow-x: auto; }
+.ps-verdict {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.ps-ok   { background: var(--bg-e6f4ea); color: var(--tx-1e7e34); }
+.ps-bad  { background: var(--bg-fdeded); color: var(--tx-c62828); }
+.ps-warn { background: var(--bg-fff4e0); color: var(--tx-b36b00); }
+.pv2 .view-code-link { padding: 3px 12px; font-size: 0.88rem; color: var(--tx-222222); }
+.pv2 .view-code-link:hover { text-decoration: none; }
