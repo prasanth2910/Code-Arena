@@ -46,7 +46,7 @@ exports.reviewCode = async (req, res) => {
             -Your review will be displayed using react markdown reply accordingly`;
 
         const response = await ai.models.generateContent({
-            model: "gemini-2.0-flash",
+            model: "gemini-3.8-flash",
             contents: prompt,
         });
         res.json({ review: response.text });
@@ -65,7 +65,7 @@ exports.createProblemAI = async (req, res) => {
         ];
         const allowedDifficulties = ["easy", "medium", "hard"];
         const response = await ai.models.generateContent({
-            model: "gemini-2.0-flash",
+            model: "gemini-3.8-flash",
             contents: `Assume you are a problem setter.\nCover all edge cases regarding testcases. Ensure the problem is well explained.\nFor all sample inputs and test cases, if the input includes an array, print the array elements on a single line, space-separated, after the array size. For example:\n6\n1 2 3 4 6 7\n13\nDo not print each array element on a separate line. Use the exact input format as described in the problem statement.\nWhen setting the 'topics' field, only use topics from this list: ${allowedTopics.join(", ")}.\nFor the 'difficulty' field, only use one of: ${allowedDifficulties.join(", ")}.\nDo NOT use 'difficult' as a difficulty.\nComplete the problem object: ${JSON.stringify(problem)}. \nGive response in json format.`,
         });
         let review = response.text || '';
@@ -103,7 +103,7 @@ exports.debugCode = async (req, res) => {
     try {
         const { code } = req.body;
         const response = await ai.models.generateContent({
-            model: "gemini-2.0-flash",
+            model: "gemini-3.8-flash",
             contents: `You are a senior software engineer assisting in debugging user-submitted code.
             Instructions:
             - Identify and explain any bugs, logical errors, or edge case failures.
@@ -125,7 +125,7 @@ exports.generateContestDescription = async (req, res) => {
     try {
         const { contestTitle, problems } = req.body;
         const response = await ai.models.generateContent({
-            model: "gemini-2.0-flash",
+            model: "gemini-3.8-flash",
             contents: `You are an expert contest setter. Given the contest title and a list of problem IDs or names, generate a concise, engaging contest description for participants. Do not list the problems, but describe the contest's theme, challenge, and what participants can expect.\n\nContest Title: ${contestTitle}\nProblems: ${problems.join(', ')}`,
         });
         res.json({ description: response.text });
@@ -167,7 +167,7 @@ exports.chat = async (req, res) => {
         turns.push({ role: 'user', parts: [{ text: message.trim().slice(0, 4000) }] });
 
         const response = await ai.models.generateContent({
-            model: 'gemini-2.0-flash',
+            model: 'gemini-3.8-flash',
             contents: turns,
             config: {
                 systemInstruction: GENERAL_CHAT_PROMPT,
@@ -270,7 +270,7 @@ exports.problemChat = async (req, res) => {
         turns.push({ role: 'user', parts: [{ text: message.trim() }] });
 
         const response = await ai.models.generateContent({
-            model: 'gemini-2.0-flash',
+            model: 'gemini-3.8-flash',
             contents: turns,
             config: {
                 systemInstruction: buildProblemTutorPrompt(problem, typeof code === 'string' ? code.slice(0, MAX_CODE_CHARS) : '', language),
